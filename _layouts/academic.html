@@ -6,12 +6,32 @@
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <meta name="theme-color" content="#050e18">
+  {% if page.profile %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Gerui Xu",
+      "alternateName": "徐格瑞",
+      "url": "https://geruixu.github.io/",
+      "image": "https://geruixu.github.io/images/gerui1.jpg",
+      "jobTitle": "PhD student",
+      "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Michigan–Dearborn"},
+      "knowsAbout": ["Large language models", "Multi-agent systems", "Multimodal reasoning", "Human–AI collaboration"],
+      "sameAs": ["https://orcid.org/0000-0002-1569-7889", "https://github.com/GeruiXu", "https://www.researchgate.net/profile/Gerui-Xu", "https://www.linkedin.com/in/gerui-xu-42b796335/"]
+    }
+  }
+  </script>
+  {% endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:image" content="{{ '/assets/academic/lake.webp' | absolute_url }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/assets/academic/mark.svg">
   <link rel="preload" href="/assets/academic/fonts/cormorant.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/assets/academic/fonts/dm-sans.woff" as="font" type="font/woff" crossorigin>
   {% if page.profile %}<link rel="preload" href="/assets/academic/lake.webp" as="image">{% endif %}
@@ -23,13 +43,17 @@
   </script>
   <script defer src="/assets/academic/site.js?v={{ site.github.build_revision }}"></script>
   {% if page.profile %}<script defer src="/assets/academic/orbit.js?v={{ site.github.build_revision }}"></script>{% endif %}
+  {% if page.case_study %}<script defer src="/assets/academic/study.js?v={{ site.github.build_revision }}"></script>{% endif %}
 </head>
 <body id="top" class="{% if page.profile %}homepage{% else %}subpage{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="wrap bar">
       <a class="brand" href="/#top">
-        <span class="portrait"><img src="/images/gerui1.jpg" width="1706" height="1280" alt=""></span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="22" ry="8" transform="rotate(-35 24 24)"/><ellipse cx="24" cy="24" rx="8" ry="17" transform="rotate(-35 24 24)"/><circle class="spark" cx="41" cy="11" r="2.5"/></svg>
+          <span class="portrait"><img src="/images/gerui1.jpg" width="1706" height="1280" alt=""></span>
+        </span>
         Gerui Xu
       </a>
       <nav aria-label="Main" id="menu">
@@ -37,7 +61,8 @@
         <a href="/#research">Research</a>
         <a href="/#news">News</a>
         <a href="/#selected-publications">Publications</a>
-        <a href="/#background">About</a>
+        <a href="/#background">Experience</a>
+        <a href="/#gallery">Photos</a>
       </nav>
       <button id="theme" class="round" title="Switch theme" aria-label="Switch theme" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true">

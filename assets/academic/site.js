@@ -82,6 +82,62 @@ function setupStudies() {
   });
 }
 
+function setupGallery() {
+  const dialog = document.querySelector('#photo-dialog');
+  if (!dialog.showModal) return;
+  const figures = [...document.querySelectorAll('.photos figure')];
+  const all = document.querySelector('#browse-photos');
+  const image = dialog.querySelector('img');
+  const caption = dialog.querySelector('figcaption');
+  const counter = dialog.querySelector('.photo-controls span');
+  const [prev, next] = dialog.querySelectorAll('.photo-controls button');
+  let current = 0;
+  function show(index) {
+    current = (index + figures.length) % figures.length;
+    const figure = figures[current];
+    image.src = figure.querySelector('a').href;
+    image.alt = figure.querySelector('img').alt;
+    const copy = figure.querySelector('figcaption').cloneNode(true);
+    caption.replaceChildren(...copy.children);
+    counter.textContent = (current + 1) + ' / ' + figures.length;
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  figures.forEach((figure, index) => {
+    const link = figure.querySelector('a');
+    link.setAttribute('aria-haspopup', 'dialog');
+    if (index > 2) figure.hidden = true;
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(index);
+    });
+  });
+  all.hidden = false;
+  all.addEventListener('click', () => show(0));
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
+  let origin;
+  image.addEventListener('touchstart', event => {
+    origin = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive: true});
+  image.addEventListener('touchend', event => {
+    if (!origin) return;
+    const dx = event.changedTouches[0].clientX - origin.clientX;
+    const dy = event.changedTouches[0].clientY - origin.clientY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) show(current + (dx < 0 ? 1 : -1));
+    origin = null;
+  }, {passive: true});
+}
+
 function copyOnClick(button, text) {
   const label = button.textContent;
   let restoreLabel;
@@ -175,7 +231,7 @@ function revealSections() {
       }
     }
   }, { rootMargin: '0px 0px 45px' });
-  for (const element of document.querySelectorAll('.study, .news, .about, .paper')) {
+  for (const element of document.querySelectorAll('.study, .news, .timeline li, .photos figure, .paper')) {
     if (element.getBoundingClientRect().top < innerHeight) continue;
     element.classList.add('reveal', 'pending');
     observer.observe(element);
@@ -185,6 +241,7 @@ function revealSections() {
 setupNavigation();
 if (home) {
   setupStudies();
+  setupGallery();
   setupPublications();
   revealSections();
 }
