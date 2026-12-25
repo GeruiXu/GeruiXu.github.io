@@ -5,49 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
+  <meta name="theme-color" content="#050e18">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ page.description | escape }}">
-  <meta property="og:image" content="{{ '/images/gerui1.jpg' | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/academic/lake.webp' | absolute_url }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="/assets/academic/site.css">
+  <link rel="preload" href="/assets/academic/fonts/cormorant.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/academic/fonts/dm-sans.woff" as="font" type="font/woff" crossorigin>
+  {% if page.profile %}<link rel="preload" href="/assets/academic/lake.webp" as="image">{% endif %}
+  <link rel="stylesheet" href="/assets/academic/site.css?v={{ site.github.build_revision }}">
   <script>
     try {
-      const theme = localStorage.getItem('gerui-theme');
-      if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      if (localStorage.getItem('gerui-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <script defer src="/assets/academic/site.js"></script>
+  <script defer src="/assets/academic/site.js?v={{ site.github.build_revision }}"></script>
+  {% if page.profile %}<script defer src="/assets/academic/orbit.js?v={{ site.github.build_revision }}"></script>{% endif %}
 </head>
-<body id="top">
+<body id="top" class="{% if page.profile %}homepage{% else %}subpage{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="bar">
-    <div class="wrap">
-      <a class="brand" href="/#top"><span class="mark" aria-hidden="true"></span>Gerui Xu</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="/#top">
+        <span class="portrait"><img src="/images/gerui1.jpg" width="1706" height="1280" alt=""></span>
+        Gerui Xu
+      </a>
       <nav aria-label="Main" id="menu">
         <a href="/#profile">Profile</a>
         <a href="/#research">Research</a>
+        <a href="/#news">News</a>
         <a href="/#selected-publications">Publications</a>
-        <a href="/#background">Background</a>
+        <a href="/#background">About</a>
       </nav>
-      <button id="theme" aria-label="Switch color theme" title="Switch color theme" hidden>
+      <button id="theme" class="round" title="Switch theme" aria-label="Switch theme" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path class="moon" d="M20.8 14a9 9 0 0 1-10.9-11A9.15 9.15 0 1 0 20.8 14Z"/>
           <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
         </svg>
       </button>
-      <button class="menu-button" aria-expanded="false" aria-label="Navigation" aria-controls="menu" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      <button class="menu-button round" aria-expanded="false" aria-label="Navigation" aria-controls="menu" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
   </header>
   <main id="main">{{ content }}</main>
-  <footer class="wrap">
-    <span>© {{ site.time | date: '%Y' }} Gerui Xu</span>
-    <a href="mailto:geruixu@umich.edu">geruixu@umich.edu</a>
-    <a href="https://github.com/GeruiXu/GeruiXu.github.io">Site source ↗</a>
-    <a href="#top">Back to top ↑</a>
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <a class="mail-link" href="mailto:geruixu@umich.edu">geruixu@umich.edu ↗</a>
+      <div class="colophon">
+        <span>© {{ site.time | date: '%Y' }} Gerui Xu</span>
+        <a href="https://github.com/GeruiXu/GeruiXu.github.io">Site source ↗</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
