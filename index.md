@@ -21,25 +21,32 @@ description: Gerui Xu is a PhD student at the University of Michigan–Dearborn 
         <p class="affiliation"><span>PhD student</span><a href="https://umdearborn.edu/">University of Michigan–Dearborn</a></p>
       </div>
       <div class="intro-text">
-        <p class="lead">I build <strong>multi-agent systems</strong> with <strong>large language models</strong>. I study how AI agents combine evidence from text, images, and time series, and how people can check their reasoning.</p>
+        <p class="lead">I build <strong>multi-agent systems</strong> with <strong>large language models</strong>. I study how people can trace an AI system’s conclusions back to the text, images, and sensor data it used.</p>
         <p class="advisor">I work with <a href="https://umdearborn.edu/people-um-dearborn/shan-bao">Professor Shan Bao</a> in the <a href="https://sites.google.com/umich.edu/heit-lab/people">HEIT Lab</a>.</p>
         <div class="contacts">
+          <a class="primary" href="#selected-publications">View publications <span aria-hidden="true">↓</span></a>
           <a href="mailto:geruixu@umich.edu" class="email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
           <a href="https://github.com/GeruiXu">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://orcid.org/0000-0002-1569-7889">ORCID <span aria-hidden="true">↗</span></a>
-          <a href="https://www.researchgate.net/profile/Gerui-Xu">ResearchGate <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/gerui-xu-42b796335/">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
-    <button id="motion" class="round" aria-label="Pause animation" title="Pause animation" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M6 4l13 8-13 8z"/></svg>
-    </button>
+    <div class="particle-controls" hidden>
+      <div class="views" role="group" aria-label="Particle view" aria-describedby="particle-note">
+        <button type="button" data-view="network" aria-pressed="true" title="Show all cases" data-note="Each point is a case in my multi-agent study.">277 cases</button>
+        <button type="button" data-view="focus" aria-pressed="false" title="Group cases with ambiguous event records" data-note="Gold marks cases with multiple possible matches.">39 complex</button>
+        <button type="button" data-view="signature" aria-pressed="false" title="Form Gerui Xu’s initials" data-note="The same 277 points form my initials.">GX</button>
+      </div>
+      <button id="motion" type="button" class="round" aria-label="Pause animation" title="Pause animation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M6 4l13 8-13 8z"/></svg>
+      </button>
+      <span id="view-caption" aria-live="polite">Each point is a case in my multi-agent study.</span>
+      <span class="sr" id="particle-note">Gold marks 39 cases where more than one recorder entry could match the same crash. The layout and connections are illustrative.</span>
+    </div>
   </section>
   <section class="wrap section" id="research" aria-labelledby="research-title">
     <div class="section-heading">
       <h2 id="research-title" class="rule">Research</h2>
-      <a href="/multi-agent-systems/" class="feature-link">Explore the multi-agent case study <span aria-hidden="true">→</span></a>
+      <a href="/multi-agent-systems/" class="feature-link">Multi-agent case study <span aria-hidden="true">→</span></a>
     </div>
     <div class="studies">
       <details class="study">
@@ -94,15 +101,6 @@ description: Gerui Xu is a PhD student at the University of Michigan–Dearborn 
       <div class="dialog-content"></div>
     </dialog>
   </section>
-  <section class="wrap section news" id="news" aria-labelledby="news-title">
-    <h2 id="news-title">News</h2>
-    <ol>
-      <li><time datetime="2026-07">Jul 2026</time><p>Our <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7051160">preprint on AI for road user behavior</a> reviews 140 studies, including 31 that use large language models.</p></li>
-      <li><time datetime="2026-05">May 2026</time><p>The <em>SAE International Journal of Transportation Safety</em> published our <a href="https://doi.org/10.4271/09-14-01-0033">multi-agent reconstruction study</a>.</p></li>
-      <li><time datetime="2026-01">Jan 2026</time><p>The <a href="https://ccat.umtri.umich.edu/events/past/trb-2026/">TRB Annual Meeting poster program</a> in Washington, DC included our work on collective intelligence in AI agents.</p></li>
-      <li><time datetime="2025-12">Dec 2025</time><p>Our review of <a href="https://doi.org/10.3390/informatics12040135">intuition and reliance in human–AI collaboration</a> appeared in <em>Informatics</em>.</p></li>
-    </ol>
-  </section>
   <section class="wrap section" id="selected-publications" aria-labelledby="pub-title">
     <div class="section-head">
       <h2 id="pub-title">Selected publications</h2>
@@ -121,15 +119,19 @@ description: Gerui Xu is a PhD student at the University of Michigan–Dearborn 
           <h3><a href="https://doi.org/10.4271/09-14-01-0033">Advanced Tool for Traffic Crash Analysis: An AI-Driven Multi-Agent Approach to Pre-Crash Reconstruction</a></h3>
           <p><strong>Gerui Xu</strong>, Boyou Chen, Huizhong Guo, Dave LeBlanc, Arpan Kusari, Efe Yarbasi, Ananna Ahmed, Zhaonan Sun, and Shan Bao</p>
           <p><em>SAE International Journal of Transportation Safety</em>, 14(1), 653–679</p>
-          <p class="finding">277 cases, three reasoning models and 4,155 trials. Each trial required four correct decisions.</p>
           <div class="paper-actions">
             <a href="/multi-agent-systems/">Project →</a>
-            <a href="https://doi.org/10.4271/09-14-01-0033">DOI ↗</a>
+            <a href="https://doi.org/10.4271/09-14-01-0033">Paper ↗</a>
             <a href="https://arxiv.org/abs/2511.10853">arXiv ↗</a>
-            <button class="copy" hidden>Copy citation</button>
-            <button class="bib" hidden>BibTeX</button>
           </div>
-          <details><summary>Summary</summary><p>We split the task between two agents. The first reconstructed the sequence of events. The second identified the two vehicles and matched each one to its event recorder data. In this evaluation all four outputs matched the reference labels in every trial. A separate test on 39 ambiguous cases measured the effect of removing reasoning cues.</p></details>
+          <details>
+            <summary>Summary <span class="cite-label" hidden>&amp; citation </span></summary>
+            <p>We tested a two-agent system on 277 cases in 4,155 trials using three reasoning models. The first agent reconstructed the sequence of events. The second agent identified the two vehicles and matched each one to its event recorder data. All four outputs matched the reference labels in every trial. A separate test on 39 ambiguous cases measured the effect of removing reasoning cues.</p>
+            <div class="cite-links">
+              <button class="copy" hidden>Copy citation</button>
+              <button class="bib" hidden>BibTeX</button>
+            </div>
+          </details>
         </div>
       </article>
       <article class="paper" data-key="Chen2026Narratives" data-topic="agents">
@@ -139,13 +141,17 @@ description: Gerui Xu is a PhD student at the University of Michigan–Dearborn 
           <h3><a href="https://doi.org/10.1016/j.ait.2026.100065">From narratives to probabilistic quantification: Predicting and interpreting drivers’ hazardous actions in crashes using large language model</a></h3>
           <p>Boyou Chen, <strong>Gerui Xu</strong>, Zifei Wang, Huizhong Guo, Ananna Ahmed, Zhaonan Sun, Zhen Hu, Kaihan Zhang, and Shan Bao</p>
           <p><em>Artificial Intelligence for Transportation</em>, 7, 100065</p>
-          <p class="finding">We tested how changing one detail in a narrative shifts a model’s predictions.</p>
           <div class="paper-actions">
-            <a href="https://doi.org/10.1016/j.ait.2026.100065">DOI ↗</a>
-            <button class="copy" hidden>Copy citation</button>
-            <button class="bib" hidden>BibTeX</button>
+            <a href="https://doi.org/10.1016/j.ait.2026.100065">Paper ↗</a>
           </div>
-          <details><summary>Summary</summary><p>We fine-tuned Llama 3.2 1B on two-vehicle crash narratives from Michigan. The model classified hazardous actions with 80% overall accuracy. We then compared its predictions on the original narratives with predictions under three scenarios involving distraction or driver age.</p></details>
+          <details>
+            <summary>Summary <span class="cite-label" hidden>&amp; citation </span></summary>
+            <p>We fine-tuned Llama 3.2 1B on two-vehicle crash narratives from Michigan. The model classified hazardous actions with 80% overall accuracy. We then compared its predictions on the original narratives with predictions under three scenarios involving distraction or driver age.</p>
+            <div class="cite-links">
+              <button class="copy" hidden>Copy citation</button>
+              <button class="bib" hidden>BibTeX</button>
+            </div>
+          </details>
         </div>
       </article>
       <article class="paper" data-key="Xu2025Reliance" data-topic="ai">
@@ -155,13 +161,17 @@ description: Gerui Xu is a PhD student at the University of Michigan–Dearborn 
           <h3><a href="https://doi.org/10.3390/informatics12040135">Enhancing Intuitive Decision-Making and Reliance Through Human–AI Collaboration: A Review</a></h3>
           <p><strong>Gerui Xu</strong>, Shruthi Venkatesha Murthy, and Bochen Jia</p>
           <p><em>Informatics</em>, 12(4), 135</p>
-          <p class="finding">A review of 84 studies on when people trust, question, or act on AI advice.</p>
           <div class="paper-actions">
-            <a href="https://doi.org/10.3390/informatics12040135">DOI ↗</a>
-            <button class="copy" hidden>Copy citation</button>
-            <button class="bib" hidden>BibTeX</button>
+            <a href="https://doi.org/10.3390/informatics12040135">Paper ↗</a>
           </div>
-          <details><summary>Summary</summary><p>We examined how interface design, task assignment, and the way a system explains a recommendation affect human judgment. Gerui Xu and Shruthi Venkatesha Murthy contributed equally.</p></details>
+          <details>
+            <summary>Summary <span class="cite-label" hidden>&amp; citation </span></summary>
+            <p>We reviewed 84 studies on how interface design, task assignment, and explanations affect whether people follow AI advice. Gerui Xu and Shruthi Venkatesha Murthy contributed equally.</p>
+            <div class="cite-links">
+              <button class="copy" hidden>Copy citation</button>
+              <button class="bib" hidden>BibTeX</button>
+            </div>
+          </details>
         </div>
       </article>
       <article class="paper" data-key="Xu2025Interfaces" data-topic="mobility">
@@ -171,13 +181,17 @@ description: Gerui Xu is a PhD student at the University of Michigan–Dearborn 
           <h3><a href="https://doi.org/10.1177/10711813251357895">Evaluating Multimodal Interfaces for Visually Impaired Users in Autonomous Ridesharing: A Usability Study</a></h3>
           <p><strong>Gerui Xu</strong>, Mahwish Zaman, Cory Vogel, Yvonne Chen, Laura Weisz, and Shan Bao</p>
           <p><em>Proceedings of the Human Factors and Ergonomics Society Annual Meeting</em>, 69(1), 994–1000</p>
-          <p class="finding">We studied how audio feedback affects ride identification and navigation for riders with visual impairments.</p>
           <div class="paper-actions">
-            <a href="https://doi.org/10.1177/10711813251357895">DOI ↗</a>
-            <button class="copy" hidden>Copy citation</button>
-            <button class="bib" hidden>BibTeX</button>
+            <a href="https://doi.org/10.1177/10711813251357895">Paper ↗</a>
           </div>
-          <details><summary>Summary</summary><p>Twenty-four participants completed six tasks across three study conditions. Riders with visual impairments reported greater confidence in navigation and identified the correct vehicle more accurately when the interface provided audio feedback.</p></details>
+          <details>
+            <summary>Summary <span class="cite-label" hidden>&amp; citation </span></summary>
+            <p>Twenty-four participants completed six tasks across three study conditions. Riders with visual impairments reported greater confidence in navigation and identified the correct vehicle more accurately when the interface provided audio feedback.</p>
+            <div class="cite-links">
+              <button class="copy" hidden>Copy citation</button>
+              <button class="bib" hidden>BibTeX</button>
+            </div>
+          </details>
         </div>
       </article>
       <article class="paper" data-key="Yu2023Takeover" data-topic="mobility">
@@ -187,18 +201,31 @@ description: Gerui Xu is a PhD student at the University of Michigan–Dearborn 
           <h3><a href="https://doi.org/10.1016/j.aap.2023.107040">Constructing the behavioral sequence of the takeover process-TOR, behavior characteristics and phases division: A real vehicle experiment</a></h3>
           <p>Zhenhua Yu, <strong>Gerui Xu</strong>, Kang Jiang, Zhongxiang Feng, and Shan Xu</p>
           <p><em>Accident Analysis &amp; Prevention</em>, 186, 107040</p>
-          <p class="finding">We used gaze and vehicle data to trace how 20 professional drivers took back control after a warning.</p>
           <div class="paper-actions">
             <a href="/Research/">Field study →</a>
-            <a href="https://doi.org/10.1016/j.aap.2023.107040">DOI ↗</a>
-            <button class="copy" hidden>Copy citation</button>
-            <button class="bib" hidden>BibTeX</button>
+            <a href="https://doi.org/10.1016/j.aap.2023.107040">Paper ↗</a>
           </div>
-          <details><summary>Summary</summary><p>Drivers performed a secondary task during automated driving and responded to different types of auditory cues. The cues affected when drivers took action and how they navigated a hazard.</p></details>
+          <details>
+            <summary>Summary <span class="cite-label" hidden>&amp; citation </span></summary>
+            <p>We tracked the gaze and driving behavior of 20 professional drivers as they switched from a secondary task to taking control of an automated vehicle. The type of audio warning affected when drivers took action and how they navigated a hazard.</p>
+            <div class="cite-links">
+              <button class="copy" hidden>Copy citation</button>
+              <button class="bib" hidden>BibTeX</button>
+            </div>
+          </details>
         </div>
       </article>
     </div>
     <span id="status" role="status" class="sr"></span>
+  </section>
+  <section class="wrap section news" id="news" aria-labelledby="news-title">
+    <h2 id="news-title">News</h2>
+    <ol>
+      <li><time datetime="2026-07">Jul 2026</time><p>Our <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7051160">preprint on AI for road user behavior</a> reviews 140 studies, including 31 that use large language models.</p></li>
+      <li><time datetime="2026-05">May 2026</time><p>The <em>SAE International Journal of Transportation Safety</em> published our <a href="https://doi.org/10.4271/09-14-01-0033">multi-agent reconstruction study</a>.</p></li>
+      <li><time datetime="2026-01">Jan 2026</time><p>The <a href="https://ccat.umtri.umich.edu/events/past/trb-2026/">TRB Annual Meeting poster program</a> in Washington, DC included our work on collective intelligence in AI agents.</p></li>
+      <li><time datetime="2025-12">Dec 2025</time><p>Our review of <a href="https://doi.org/10.3390/informatics12040135">intuition and reliance in human–AI collaboration</a> appeared in <em>Informatics</em>.</p></li>
+    </ol>
   </section>
   <section class="wrap section experience" id="background" aria-labelledby="background-title">
     <h2 id="background-title" class="rule">Experience</h2>
@@ -233,7 +260,7 @@ description: Gerui Xu is a PhD student at the University of Michigan–Dearborn 
   </section>
   <section class="wrap section gallery" id="gallery" aria-labelledby="photos-title">
     <div class="section-heading">
-      <h2 id="photos-title" class="rule">In pictures</h2>
+      <h2 id="photos-title" class="rule">Photos</h2>
       <button class="feature-link" id="browse-photos" hidden>All photos <span aria-hidden="true">→</span></button>
     </div>
     <div class="photos">

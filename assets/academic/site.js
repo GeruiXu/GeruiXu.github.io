@@ -43,6 +43,8 @@ function setupNavigation() {
   function trackSection() {
     mast.classList.toggle('scrolled', scrollY > 25);
     if (!home) return;
+    const range = root.scrollHeight - innerHeight;
+    mast.style.setProperty('--progress', range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0);
     let active = 0;
     sections.forEach((section, index) => {
       if (section.getBoundingClientRect().top <= Math.max(95, innerHeight * .3)) active = index;
@@ -56,6 +58,7 @@ function setupNavigation() {
   trackSection();
   addEventListener('scroll', trackSection, { passive: true });
   addEventListener('resize', trackSection);
+  if (home && 'ResizeObserver' in window) new ResizeObserver(trackSection).observe(home);
 }
 
 function setupStudies() {
@@ -192,7 +195,8 @@ function setupCitation(paper) {
   const copy = document.createElement('button');
   copy.textContent = 'Copy BibTeX';
   panel.append(code, copy);
-  paper.querySelector('details').after(panel);
+  paper.querySelector('details').append(panel);
+  paper.querySelector('.cite-label').hidden = false;
   toggle.hidden = false;
   toggle.setAttribute('aria-controls', panel.id);
   toggle.setAttribute('aria-expanded', 'false');
