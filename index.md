@@ -184,21 +184,23 @@ description: Gerui Xu is a PhD Candidate at the University of Michigan studying 
   <section class="wrap section news" id="news" aria-labelledby="news-title">
     <h2 id="news-title">News</h2>
     <ol>
+      <li><time datetime="2026-12">Dec 2026</time><p>I completed my doctoral coursework in Industrial and Systems Engineering at the University of Michigan.</p></li>
       <li><time datetime="2026-07">Jul 2026</time><p>Our <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7051160">preprint on AI for road user behavior</a> reviews 140 studies, including 31 that use large language models.</p></li>
       <li><time datetime="2026-05">May 2026</time><p>The <em>SAE International Journal of Transportation Safety</em> published our <a href="https://doi.org/10.4271/09-14-01-0033">multi-agent reconstruction study</a>.</p></li>
-      <li><time datetime="2026-01">Jan 2026</time><p>The <a href="https://ccat.umtri.umich.edu/events/past/trb-2026/">TRB Annual Meeting poster program</a> in Washington, DC included our work on collective intelligence in AI agents.</p></li>
+      <li><time datetime="2026-01-14">Jan 2026</time><p>At the <a href="https://ccat.umtri.umich.edu/events/past/trb-2026/">TRB Annual Meeting</a> in Washington, DC, I presented a poster on how AI agents work together to reconstruct events before a crash. <a href="/Life%20trace/#trb-2026">Photos →</a></p></li>
       <li><time datetime="2025-12">Dec 2025</time><p>Our review of <a href="https://doi.org/10.3390/informatics12040135">intuition and reliance in human–AI collaboration</a> appeared in <em>Informatics</em>.</p></li>
+      <li><time datetime="2025-10-15">Oct 2025</time><p>I gave a <a href="https://hfesam2025.conference-program.com/presentation/?id=LECT344&amp;sess=sess305">talk at HFES ASPIRE</a> in Chicago on how audio cues help riders with visual impairments identify their vehicle and follow a route.</p></li>
     </ol>
   </section>
   <section class="wrap section experience" id="background" aria-labelledby="background-title">
     <h2 id="background-title" class="rule">Experience</h2>
     <ol class="timeline">
       <li>
-        <span class="period">Current</span>
+        <span class="period"><time datetime="2024-09">Sep 2024</time> – present</span>
         <div>
           <h3>University of Michigan</h3>
           <p class="position">PhD Candidate in Industrial and Systems Engineering · <a href="https://sites.google.com/umich.edu/heit-lab/people">HEIT Lab ↗</a></p>
-          <p>My doctoral research focuses on how teams of AI agents reason from incomplete evidence. I compare their decisions with those of human reviewers and test which pieces of evidence change the outcome.</p>
+          <p>I study how teams of AI agents interpret reports, images, and sensor data. I compare their conclusions with human judgments and test which pieces of evidence change their answers.</p>
         </div>
       </li>
       <li>
@@ -224,7 +226,12 @@ description: Gerui Xu is a PhD Candidate at the University of Michigan studying 
   <section class="wrap section gallery" id="gallery" aria-labelledby="photos-title">
     <div class="section-heading">
       <h2 id="photos-title" class="rule">Photos</h2>
-      <button class="feature-link" id="browse-photos" hidden>All photos <span aria-hidden="true">→</span></button>
+      <a class="feature-link" href="/Life%20trace/">Photo timeline <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="album-links">
+      <a href="https://www.linkedin.com/posts/chengxin-zhang-35081269_umtri-trb-trb-activity-7418035773305798656-HTNY"><strong>TRB 2026</strong><span>Washington, DC · Group photos ↗</span></a>
+      <a href="https://hfes.smugmug.com/ASPIRE2025"><strong>HFES 2025</strong><span>Chicago · Official album ↗</span></a>
+      <a href="https://sites.google.com/umich.edu/heit-lab/news"><strong>HEIT Lab</strong><span>April 2025 · Lab photo ↗</span></a>
     </div>
     <div class="photos">
       <figure>
@@ -236,16 +243,16 @@ description: Gerui Xu is a PhD Candidate at the University of Michigan studying 
         <figcaption><strong>Preparing for a field experiment</strong><span>Graduate research · Hefei University of Technology</span></figcaption>
       </figure>
       <figure>
-        <a href="/assets/academic/photos/robot.webp" class="snapshot"><img src="/assets/academic/photos/robot.webp" width="1152" height="864" loading="lazy" alt="A close look at the wiring and drivetrain of our team's robot"></a>
-        <figcaption><strong>Our competition robot</strong><span>China College Robotics Creativity Competition · 2019</span></figcaption>
-      </figure>
-      <figure>
         <a href="/assets/academic/photos/ai-for-science.webp" class="snapshot"><img src="/assets/academic/photos/ai-for-science.webp" width="1280" height="960" loading="lazy" alt="The AI for Scientists stage at the Shanghai conference"></a>
         <figcaption><strong>AI for Scientists forum</strong><span>World Artificial Intelligence Conference · Shanghai, 2023</span></figcaption>
       </figure>
       <figure>
         <a href="/assets/academic/photos/roundtable.webp" class="snapshot"><img src="/assets/academic/photos/roundtable.webp" width="1280" height="960" loading="lazy" alt="Panelists discussing AI for science at the Shanghai conference"></a>
         <figcaption><strong>AI for science roundtable</strong><span>World Artificial Intelligence Conference · Shanghai, 2023</span></figcaption>
+      </figure>
+      <figure>
+        <a href="/assets/academic/photos/robot.webp" class="snapshot"><img src="/assets/academic/photos/robot.webp" width="1152" height="864" loading="lazy" alt="A close look at the wiring and drivetrain of our team's robot"></a>
+        <figcaption><strong>Our competition robot</strong><span>China College Robotics Creativity Competition · 2019</span></figcaption>
       </figure>
     </div>
     <dialog id="photo-dialog" aria-labelledby="photo-caption">

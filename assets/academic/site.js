@@ -87,9 +87,10 @@ function setupStudies() {
 
 function setupGallery() {
   const dialog = document.querySelector('#photo-dialog');
-  if (!dialog.showModal) return;
-  const figures = [...document.querySelectorAll('.photos figure'), document.querySelector('.headshot')];
-  const all = document.querySelector('#browse-photos');
+  if (!dialog?.showModal) return;
+  const figures = [...document.querySelectorAll('.photos figure')];
+  const portrait = document.querySelector('.headshot');
+  if (portrait) figures.push(portrait);
   const image = dialog.querySelector('img');
   const caption = dialog.querySelector('figcaption');
   const counter = dialog.querySelector('.photo-controls span');
@@ -109,15 +110,13 @@ function setupGallery() {
   figures.forEach((figure, index) => {
     const link = figure.querySelector('a');
     link.setAttribute('aria-haspopup', 'dialog');
-    if (index > 2 && figure.closest('.photos')) figure.hidden = true;
+    if (home && figure.closest('.photos') && index >= 3) figure.hidden = true;
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       show(index);
     });
   });
-  all.hidden = false;
-  all.addEventListener('click', () => show(0));
   prev.addEventListener('click', () => show(current - 1));
   next.addEventListener('click', () => show(current + 1));
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
@@ -246,9 +245,9 @@ function revealSections() {
 }
 
 setupNavigation();
+setupGallery();
 if (home) {
   setupStudies();
-  setupGallery();
   setupPublications();
   revealSections();
 }
