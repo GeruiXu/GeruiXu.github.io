@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 186" width="720" height="372">
+  <title>From a warning signal to the driver taking control</title>
+  <defs>
+    <radialGradient id="light" cx="53%" cy="35%" r="80%"><stop stop-color="#3c2f32"/><stop offset="1" stop-color="#071320"/></radialGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#f6c180" opacity=".1" /></pattern>
+    <marker id="arr" markerWidth="7" markerHeight="7" orient="auto" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7 1.6 3.5Z" fill="#f6c180"/></marker>
+  </defs>
+  <path fill="url(#light)" d="M0 0H360V186H0Z"/>
+  <path fill="url(#grid)" d="M0 0H360V186H0Z"/>
+  <g font-family="Arial, sans-serif" font-size="17" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" fill="#dae9ef">
+    <g fill="none" stroke="#ffcc9b" stroke-width="3"><path d="M30 72h8l14-12v39L38 87h-8Z" fill="#653e30"/><path d="M61 70q9 10 0 20m8-28q17 18 0 36"/></g>
+    <g fill="none" stroke="#f6c180" stroke-width="2" marker-end="url(#arr)"><path d="M91 80h35"/><path d="M230 80h26"/></g>
+    <g stroke="#b9e4fa" fill="none" stroke-width="3"><path d="M142 80Q180 34 218 80Q180 126 142 80Z"/><circle cx="180" cy="80" r="13"/><circle cx="180" cy="80" r="5" fill="#b9e4fa"/></g>
+    <g stroke="#f9d7b3" fill="none" stroke-width="4"><circle cx="299" cy="80" r="30"/><circle cx="299" cy="80" r="8"/><path d="M269 77q30-18 60 0m-57 13 20-9m34 9-20-9m-7 8v20"/></g>
+    <text x="54" y="150">Warning</text><text x="180" y="150">Gaze</text><text x="298" y="150">Control</text>
+  </g>
+</svg>

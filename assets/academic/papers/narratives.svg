@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 186" width="720" height="372">
+  <title>Language model predictions from alternate versions of a written account</title>
+  <defs>
+    <radialGradient id="light" cx="53%" cy="35%" r="80%"><stop stop-color="#232c58"/><stop offset="1" stop-color="#071320"/></radialGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#abbbff" opacity=".1" /></pattern>
+    <marker id="arr" markerWidth="7" markerHeight="7" orient="auto" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7 1.6 3.5Z" fill="#abbbff"/></marker>
+  </defs>
+  <path fill="url(#light)" d="M0 0H360V186H0Z"/>
+  <path fill="url(#grid)" d="M0 0H360V186H0Z"/>
+  <g font-family="Arial, sans-serif" font-size="17" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" fill="#dae9ef">
+    <g fill="#142440" stroke="#b6cbff" stroke-width="2.4">
+      <rect x="51" y="34" width="48" height="68" rx="5"/><rect x="42" y="43" width="48" height="68" rx="5"/><rect x="33" y="52" width="48" height="68" rx="5"/>
+      <path d="M44 65h25M44 89h25M44 101h14"/><path stroke="#ffca79" stroke-width="4" d="M44 77h19"/>
+    </g>
+    <g stroke="#abbbff" stroke-width="2" fill="none" marker-end="url(#arr)"><path d="M107 77H135"/><path d="M225 77H262"/></g>
+    <g stroke="#a2c7fd" fill="none"><circle cx="180" cy="77" r="36"/><circle cx="180" cy="77" r="42" stroke-dasharray="2 5"/></g>
+    <text x="180" y="84" fill="#f0f6ff" font-size="20" font-weight="bold">LLM</text>
+    <g fill="none" stroke="#8fafff" stroke-width="2.5"><path d="M278 77H324M278 77Q296 77 301 46H324M278 77Q296 77 301 108H324"/></g>
+    <g fill="#ffca79"><circle cx="278" cy="77" r="5"/><circle cx="324" cy="46" r="5"/><circle cx="324" cy="77" r="5"/><circle cx="324" cy="108" r="5"/></g>
+    <text x="65" y="155">Narratives</text><text x="180" y="155">Model</text><text x="296" y="155">Predictions</text>
+  </g>
+</svg>

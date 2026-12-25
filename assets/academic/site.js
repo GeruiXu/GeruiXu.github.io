@@ -88,7 +88,7 @@ function setupStudies() {
 function setupGallery() {
   const dialog = document.querySelector('#photo-dialog');
   if (!dialog.showModal) return;
-  const figures = [...document.querySelectorAll('.photos figure')];
+  const figures = [...document.querySelectorAll('.photos figure'), document.querySelector('.headshot')];
   const all = document.querySelector('#browse-photos');
   const image = dialog.querySelector('img');
   const caption = dialog.querySelector('figcaption');
@@ -109,7 +109,7 @@ function setupGallery() {
   figures.forEach((figure, index) => {
     const link = figure.querySelector('a');
     link.setAttribute('aria-haspopup', 'dialog');
-    if (index > 2) figure.hidden = true;
+    if (index > 2 && figure.closest('.photos')) figure.hidden = true;
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -141,26 +141,48 @@ function setupGallery() {
   }, {passive: true});
 }
 
+async function copyCitation(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Some embedded browsers only support copying the current selection.
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    const original = document.activeElement;
+    document.body.appendChild(field);
+    try {
+      field.select();
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      original?.focus({preventScroll:true});
+    }
+  }
+}
+
 function copyOnClick(button, text) {
-  const label = button.textContent;
-  let restoreLabel;
+  const caption = button.querySelector('span');
+  const label = caption.textContent;
+  let restore;
   button.hidden = false;
   button.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      document.querySelector('#status').textContent = 'Citation copied';
-      button.textContent = 'Copied';
-      clearTimeout(restoreLabel);
-      restoreLabel = setTimeout(() => { button.textContent = label; }, 1800);
-    } catch {
-      window.prompt('Copy this citation', text);
-    }
+    const success = await copyCitation(text);
+    const description = label === 'Cite' ? 'Citation' : 'BibTeX';
+    caption.textContent = success ? 'Copied' : 'Retry';
+    document.querySelector('#status').textContent = success ? description + ' copied' : 'Clipboard unavailable';
+    clearTimeout(restore);
+    restore = setTimeout(() => { caption.textContent = label; }, 1650);
   });
 }
 
-function formatBibTeX(key, authors, year, title, venue) {
-  const journal = venue.querySelector('em').textContent.replaceAll('&', '\\&');
-  const volumeInfo = venue.lastChild.textContent.match(/^,\s*(\d+)(?:\((\d+)\))?(?:,\s*([\d–]+))?/);
+function formatBibTeX(key, authors, year, title, venue, reference) {
+  const journal = venue.replaceAll('&', '\\&');
+  const volumeInfo = reference.match(/^(\d+)(?:\((\d+)\))?(?:,\s*([\d–]+))?/);
   const fields = {
     author: authors.replace(/, (?:and )?/g, ' and '),
     title: '{' + title.textContent + '}',
@@ -178,33 +200,14 @@ function formatBibTeX(key, authors, year, title, venue) {
 }
 
 function setupCitation(paper) {
-  const [authors, venue] = paper.querySelectorAll('p');
+  const {key, authors, reference} = paper.dataset;
   const title = paper.querySelector('h3 a');
   const year = paper.querySelector('time').textContent;
-  const citation = authors.textContent + ' (' + year + '). ' + title.textContent + '. ' +
-    venue.textContent + '. ' + title.href;
+  const venue = paper.querySelector('.venue em').textContent;
+  const citation = authors + ' (' + year + '). ' + title.textContent + '. ' +
+    venue + ', ' + reference + '. ' + title.href;
   copyOnClick(paper.querySelector('.copy'), citation);
-
-  const toggle = paper.querySelector('.bib');
-  const panel = document.createElement('div');
-  panel.className = 'citation';
-  panel.id = 'cite-' + paper.dataset.key;
-  panel.hidden = true;
-  const code = document.createElement('pre');
-  code.textContent = formatBibTeX(paper.dataset.key, authors.textContent, year, title, venue);
-  const copy = document.createElement('button');
-  copy.textContent = 'Copy BibTeX';
-  panel.append(code, copy);
-  paper.querySelector('details').append(panel);
-  paper.querySelector('.cite-label').hidden = false;
-  toggle.hidden = false;
-  toggle.setAttribute('aria-controls', panel.id);
-  toggle.setAttribute('aria-expanded', 'false');
-  toggle.addEventListener('click', () => {
-    panel.hidden = !panel.hidden;
-    toggle.setAttribute('aria-expanded', String(!panel.hidden));
-  });
-  copyOnClick(copy, code.textContent);
+  copyOnClick(paper.querySelector('.bib'), formatBibTeX(key, authors, year, title, venue, reference));
 }
 
 function setupPublications() {

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 186" width="720" height="372">
+  <title>Human judgment and AI recommendations</title>
+  <defs>
+    <radialGradient id="light" cx="53%" cy="35%" r="80%"><stop stop-color="#31304b"/><stop offset="1" stop-color="#071320"/></radialGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#f0c4ff" opacity=".1" /></pattern>
+    <marker id="arr" markerWidth="7" markerHeight="7" orient="auto" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7 1.6 3.5Z" fill="#f0c4ff"/></marker>
+  </defs>
+  <path fill="url(#light)" d="M0 0H360V186H0Z"/>
+  <path fill="url(#grid)" d="M0 0H360V186H0Z"/>
+  <g font-family="Arial, sans-serif" font-size="17" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" fill="#dae9ef">
+    <g stroke="#f0c4ff" stroke-width="2.5" fill="none" marker-end="url(#arr)"><path d="M228 63Q180 24 132 63"/><path d="M132 104Q180 143 228 104"/></g>
+    <g stroke="#ffcf94" fill="#322f42" stroke-width="3"><circle cx="81" cy="63" r="17"/><path d="M49 114v-7c0-24 64-24 64 0v7Z"/></g>
+    <g stroke="#93e6fe" stroke-width="2.5" fill="#162946">
+      <path d="M260 45v13m13-13v13m13-13v13m13-13v13m-39 47v13m13-13v13m13-13v13m13-13v13m-57-56h13m-13 13h13m-13 13h13m-13 13h13m48-39h13m-13 13h13m-13 13h13m-13 13h13"/>
+      <rect x="252" y="54" width="55" height="55" rx="7"/><rect x="262" y="64" width="35" height="35" rx="4"/></g>
+    <path d="m170 83 7 7 14-15" stroke="#f8f4ee" stroke-width="3" fill="none"/>
+    <text x="81" y="152" fill="#ffd59e">Human</text><text x="280" y="152" fill="#a1ebff">AI</text>
+  </g>
+</svg>

@@ -2,7 +2,8 @@
 
 <!-- <h4>{{ site.owner.name }}</h4> -->
 
-<p>{{ site.owner.bio }}</p>
+{% assign academic_profile = site.pages | where: "profile", true | first %}
+<p>{{ academic_profile.description | default: site.owner.bio | escape }}</p>
 
 {% if site.owner.email %}<p style="text-indent:0;margin-top:1.5em;"><a href="mailto:{{ site.owner.email }}" target="_blank"><i class="icon-mail"></i> Email</a></p>{% endif %}
 

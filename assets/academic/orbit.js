@@ -1,7 +1,6 @@
 'use strict';
 
-// Positions of the 277 cases are illustrative. Gold identifies the 39
-// cases with ambiguous event records in the experiment (arXiv 2511.10853).
+// A personal monogram opens into a rotating, illustrative network.
 (() => {
   const hero = document.querySelector('.hero');
   const canvas = document.getElementById('orbit');
@@ -9,20 +8,18 @@
   if (!ctx) return;
   const controls = hero.querySelector('.particle-controls');
   const motion = document.getElementById('motion');
-  const caption = document.getElementById('view-caption');
-  const buttons = [...controls.querySelectorAll('[data-view]')];
+  const replay = document.getElementById('replay');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 785px)');
   const root = document.documentElement;
   const TAU = Math.PI * 2;
-  const COUNT = 277, AMBIGUOUS = 39;
   // Coordinates match the original 1983 × 793 lake illustration.
   const origin = 1983 * .4, width = 1983 - origin, height = 793;
   const centerX = 1441, centerY = 280;
   const ice = '#97e6ff', honey = '#ffc272';
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const ease = t => t * t * t * (10 + t * (-15 + t * 6));
-  let seed = 32548;
+  let seed = 0x4758;
   function random() {
     seed = Math.imul(seed, 1664525) + 1013904223 >>> 0;
     return seed / 4294967296;
@@ -64,18 +61,18 @@
         points.push([x + t * (u - x), y + t * (v - y)]);
       }
     }
-    for (let i = 0; i < 106; i++) {
-      const t = -.60 - i / 105 * (TAU - 1.38);
+    for (let i = 0; i < 120; i++) {
+      const t = -.60 - i / 119 * (TAU - 1.38);
       points.push([-80 + 73 * Math.cos(t), 85 * Math.sin(t)]);
     }
-    line(-28, 60, -28, 8, 14);
-    line(-61, 7, -5, 7, 14);
-    line(-20, -48, -20, -80, 7);
-    line(17, -80, 148, 80, 52);
-    line(147, -80, 17, 80, 52);
+    line(-28, 60, -28, 8, 16);
+    line(-61, 7, -5, 7, 16);
+    line(-20, -48, -20, -80, 8);
+    line(17, -80, 148, 80, 60);
+    line(147, -80, 17, 80, 60);
     for (const y of [-80, 80]) {
-      line(1, y, 37, y, 8);
-      line(128, y, 164, y, 8);
+      line(1, y, 37, y, 10);
+      line(128, y, 164, y, 10);
     }
     return points;
   }
@@ -87,16 +84,12 @@
     return [r * Math.cos(a), radius * y, r * Math.sin(a)];
   }
   const initials = monogram();
-  const nodes = Array.from({length: COUNT}, (_, i) => {
-    const id = i * 89 % COUNT;
-    const gold = id < AMBIGUOUS;
-    const [gx, gy] = initials[i * 103 % COUNT];
-    const pos = globe(i, COUNT, 180 + random() * 42);
-    const angle = (id - AMBIGUOUS) / (COUNT - AMBIGUOUS) * TAU;
+  const nodes = initials.map((_, i) => {
+    const [gx, gy] = initials[i * 103 % initials.length];
     return {
-      gold, pos, phase: random() * TAU,
-      inner: gold ? globe(id, AMBIGUOUS, 96 + random() * 17) : null,
-      angle, band: 186 + random() * 100, radius: 2.4 + random() * 1.5,
+      gold: random() < .14,
+      pos: globe(i, initials.length, 176 + random() * 44),
+      phase: random() * TAU, radius: 2.3 + random() * 1.4,
       gx: gx + 1.9 * (random() - .5), gy: gy + 1.9 * (random() - .5),
       x: 0, y: 0, z: 0
     };
@@ -123,7 +116,6 @@
     return edges;
   }
   const connections = mesh(nodes, 'pos');
-  const core = mesh(nodes.filter(p => p.gold), 'inner');
   const dust = Array.from({length: 1650}, (_, i) => ({
     phase: random() * TAU,
     r: (i % 3 ? 319 : 277) + (random() + random() - 1) * 53,
@@ -141,35 +133,33 @@
   let clock = 0, yaw = .55, pitch = -.23, spin = 0, tilt = 0;
   let over = false, pointerX = 0, pointerY = 0, proximity = 0;
   let drag = null, wave = -10;
-  let selected = 0;
-  let intro = !paused && window.scrollY < 80;
-  const weights = intro ? [0, 0, 1] : [1, 0, 0];
-  let from = weights.slice(), start = intro ? 1.35 : -2;
+  let signature = !paused && window.scrollY < 80 ? 1 : 0;
+  let from = signature, target = 0, start = signature ? 1.35 : -2, returnAt = Infinity;
   let visible = true, request = 0, previous = 0;
   let pixelScale = 1;
   let shade;
 
-  function choose(index) {
-    intro = false;
-    selected = index;
-    start = clock;
-    from = weights.slice();
-    wave = clock;
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
-    caption.textContent = buttons[selected].dataset.note;
+  function transition(value, delay = 0) {
+    from = signature;
+    target = value;
+    start = clock + delay;
+    returnAt = value && !paused ? start + 3.15 : Infinity;
     if (paused) {
       start = clock - 2;
-      wave = -10;
       paint();
     }
   }
 
+  function showInitials() {
+    wave = clock;
+    transition(target === 1 || signature > .94 ? 0 : 1);
+  }
+
   function project(dt) {
-    const raw = clamp((clock - start) / 1.55);
-    const progress = ease(raw);
-    if (intro && raw === 1) intro = false;
-    for (let i = 0; i < 3; i++) weights[i] = from[i] * (1 - progress) + (i === selected ? progress : 0);
-    const [network, focus, sign] = weights;
+    if (clock >= returnAt) transition(0);
+    const progress = ease(clamp((clock - start) / 1.5));
+    signature = from + (target - from) * progress;
+    const sign = signature, network = 1 - sign;
     const turn = 1 - Math.exp(-4 * dt);
     proximity += ((over ? 1 : 0) - proximity) * turn;
     const pointerTilt = over ? clamp(pointerY / 600, -.42, .42) : 0;
@@ -181,33 +171,18 @@
     }
     const a = yaw + Math.sin(clock * .41) * .12;
     const cs = Math.cos(a), sn = Math.sin(a), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const spread = Math.sin(progress * Math.PI) * (1 - from[selected]);
-    const ringAngle = -.32 + Math.sin(clock * .38) * .075;
-    const cr = Math.cos(ringAngle), sr = Math.sin(ringAngle);
+    const spread = Math.sin(progress * Math.PI) * Math.abs(target - from);
     for (const p of nodes) {
       const [u, v, w] = p.pos;
       const amp = 1 + .033 * Math.sin(clock * 1.1 + p.phase);
       let x = u * network * amp;
       let y = v * network * amp;
       let z = w * network * amp;
-      if (p.gold && focus > 0) {
-        x += p.inner[0] * focus;
-        y += p.inner[1] * focus;
-        z += p.inner[2] * focus;
-      }
       const ax = x * cs + z * sn;
       const az = z * cs - x * sn;
       x = ax;
       z = az * cp + y * sp;
       y = y * cp - az * sp;
-      if (!p.gold && focus > 0) {
-        const t = p.angle + yaw * 1.5 + clock * (p.band / 1000);
-        const rx = p.band * Math.cos(t), rz = p.band * Math.sin(t);
-        const ry = rz * (.31 + sp * .22) + 12 * Math.sin(p.phase + clock * .8);
-        x += (rx * cr - ry * sr) * focus;
-        y += (rx * sr + ry * cr) * focus;
-        z += rz * .67 * focus;
-      }
       const pulse = Math.sin(clock * 1.16 + p.phase);
       x += (p.gx + 1.6 * pulse) * sign + spread * 64 * Math.sin(p.phase + clock * 1.7);
       y += (p.gy + 1.6 * Math.cos(p.phase + clock)) * sign + spread * 54 * Math.cos(p.phase + clock * 1.7);
@@ -246,7 +221,7 @@
     for (let i = 0; i < 68; i++) {
       const phase = i * 9.9 + clock * 2.3;
       const x = 1436 + 80 * Math.cos(i * 33) + 14 * Math.sin(phase);
-      ctx.fillStyle = (i % 5 || weights[1] > .5) ? '#ffa44d' : '#57cfff';
+      ctx.fillStyle = i % 5 ? '#ffa44d' : '#57cfff';
       ctx.globalAlpha = .21 + .19 * Math.sin(phase);
       ctx.fillRect(x, 621 + i * 2.25, 16 + 14 * Math.cos(phase), 1.55);
     }
@@ -255,7 +230,6 @@
   function drawDust() {
     // Two oblique belts, each with its own orbital plane and differential rotation.
     const n = compact.matches ? 760 : dust.length;
-    const signature = weights[2];
     for (let j = 0; j < 2; j++) {
       const angle = (j === 0 ? -.36 : .83) + .12 * Math.sin(clock * .34 + j) + pitch * .07;
       const c = Math.cos(angle), s = Math.sin(angle);
@@ -304,20 +278,20 @@
     }
   }
 
-  function drawLinks(edges, amount, isCore) {
+  function drawLinks(edges, amount) {
     if (amount < .02) return;
-    ctx.lineWidth = (isCore ? 1.65 : 1.1) * pixelScale;
+    ctx.lineWidth = 1.1 * pixelScale;
     for (const edge of edges) {
       const {a, b} = edge;
       const depth = clamp(.52 + (a.z + b.z) / 800);
-      const warm = isCore || (a.gold && b.gold);
+      const warm = a.gold && b.gold;
       ctx.strokeStyle = warm ? honey : ice;
       ctx.globalAlpha = amount * (.06 + .29 * depth * depth);
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
       ctx.stroke();
-      if (edge.pulse < (isCore ? .86 : .96)) continue;
+      if (edge.pulse < .96) continue;
       const t = (edge.pulse * 193 + clock * edge.speed) % 1;
       const x = a.x + (b.x - a.x) * t;
       const y = a.y + (b.y - a.y) * t;
@@ -327,16 +301,14 @@
 
   function paint(dt = 0) {
     project(dt);
-    const [network, focus, sign] = weights;
+    const sign = signature, network = 1 - sign;
     drawSky();
     glow(ctx, coolGlow, centerX, centerY, 319, .12 + .07 * network);
-    glow(ctx, warmGlow, centerX, centerY, 180, focus * .28);
     drawDust();
-    drawLinks(connections, network * network, false);
-    drawLinks(core, focus * focus, true);
+    drawLinks(connections, network * network);
     for (const p of nodes) {
-      const light = clamp(p.light) * (p.gold ? 1 : 1 - .45 * focus);
-      const size = p.size * pixelScale * (p.gold ? 1 + .53 * focus : 1 - .23 * focus) * (1 - sign * .15);
+      const light = clamp(p.light);
+      const size = p.size * pixelScale * (1 - sign * .18);
       const halo = p.gold ? warmGlow : coolGlow;
       glow(ctx, halo, p.x, p.y, size * (p.gold ? 5.8 : 4.8), light * (.93 - sign * .51));
       point(ctx, p.x, p.y, size * .8, p.gold ? '#ffd889' : '#b4ecff', light);
@@ -494,9 +466,10 @@
   }
   function setPaused(value) {
     paused = value;
+    if (!paused && target === 1) transition(0, .9);
     if (paused) {
       clearPointer();
-      if (intro) choose(0);
+      if (signature !== target) transition(target);
     }
     update();
   }
@@ -531,6 +504,7 @@
     const dx = event.clientX - drag.x;
     const dy = event.clientY - drag.y;
     if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+    if (!drag.moved && (signature > .95 || target)) transition(0);
     drag.moved = true;
     yaw += dx * .011;
     pitch = clamp(pitch - dy * .009, -1.15, 1.15);
@@ -541,13 +515,13 @@
   }, {passive: true});
   hero.addEventListener('pointerup', event => {
     if (!drag || drag.id !== event.pointerId) return;
-    if (!drag.moved) choose((selected + 1) % buttons.length);
+    if (!drag.moved) showInitials();
     clearPointer();
   });
   hero.addEventListener('pointercancel', clearPointer);
   hero.addEventListener('lostpointercapture', clearPointer);
   hero.addEventListener('pointerleave', () => { if (!drag) clearPointer(); });
-  buttons.forEach((button, index) => button.addEventListener('click', () => choose(index)));
+  replay.addEventListener('click', showInitials);
   motion.addEventListener('click', () => {
     setPaused(!paused);
     try { localStorage.setItem('gerui-motion', paused ? 'off' : 'on'); } catch {}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 186" width="720" height="372">
+  <title>Navigation and spoken guidance in an accessible rideshare interface</title>
+  <defs>
+    <radialGradient id="light" cx="53%" cy="35%" r="80%"><stop stop-color="#093f45"/><stop offset="1" stop-color="#071320"/></radialGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#7ddfd7" opacity=".1" /></pattern>
+    <marker id="arr" markerWidth="7" markerHeight="7" orient="auto" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7 1.6 3.5Z" fill="#7ddfd7"/></marker>
+  </defs>
+  <path fill="url(#light)" d="M0 0H360V186H0Z"/>
+  <path fill="url(#grid)" d="M0 0H360V186H0Z"/>
+  <g font-family="Arial, sans-serif" font-size="17" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" fill="#dae9ef">
+    <g fill="#10283a" stroke="#8de0dd" stroke-width="3">
+      <rect x="72" y="22" width="83" height="142" rx="12"/><path d="M103 34h21m-21 118h21" />
+      <path d="M81 108l63-34m-63-9 63 39M95 47l19 91m28-91-10 91" opacity=".28" fill="none"/>
+    </g>
+    <path d="M96 126v-15l31-17V76" stroke="#ffc978" stroke-width="4" fill="none"/>
+    <circle cx="96" cy="126" r="6" fill="#ffcd88"/>
+    <path d="M127 81c-4-5-14-15-14-23a14 14 0 0 1 28 0c0 8-10 18-14 23Z" fill="#ffcd88"/><circle cx="127" cy="57" r="5" fill="#173042"/>
+    <path d="M174 93h29" fill="none" stroke="#7ddfd7" stroke-width="2.4" marker-end="url(#arr)"/>
+    <path d="M223 88v10m11-24v38m11-49v60m11-44v28m11-56v84m11-65v46m11-34v22m11-31v40m11-26v12" stroke="#9ef8ea" stroke-width="5" fill="none"/>
+  </g>
+</svg>

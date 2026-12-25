@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 186" width="720" height="372">
+  <title>Comparing two vehicle speed records before the trigger</title>
+  <defs>
+    <radialGradient id="light" cx="53%" cy="35%" r="80%"><stop stop-color="#163853"/><stop offset="1" stop-color="#071320"/></radialGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#8fdaff" opacity=".1" /></pattern>
+    <marker id="arr" markerWidth="7" markerHeight="7" orient="auto" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7 1.6 3.5Z" fill="#8fdaff"/></marker>
+  </defs>
+  <path fill="url(#light)" d="M0 0H360V186H0Z"/>
+  <path fill="url(#grid)" d="M0 0H360V186H0Z"/>
+  <g font-family="Arial, sans-serif" font-size="17" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" fill="#dae9ef">
+    <path d="M54 36H326M54 92H326M54 148H326M54 36V148M108.4 36V148M162.8 36V148M217.2 36V148M271.6 36V148M326 36V148" stroke="#aacee4" opacity=".27" fill="none"/>
+    <g font-size="15"><text x="30" y="42">40</text><text x="30" y="98">20</text><text x="30" y="154">0</text><text x="54" y="173">−5 s</text><text x="326" y="173">0 s</text><text x="54" y="22" text-anchor="start">km/h</text></g>
+    <g stroke-width="3" stroke-dasharray="6 6" fill="none">
+      <path d="M59.44 80.8 326 139.6" stroke="#89e8ff"/>
+      <path d="M75.76 44.4 238.96 142.4 266.16 75.2 326 61.2" stroke="#ffca79"/>
+    </g>
+    <g fill="#89e8ff"><circle cx="59.44" cy="80.8" r="5"/><circle cx="326" cy="139.6" r="5"/></g>
+    <g fill="#ffca79"><rect x="70.76" y="39.4" width="10" height="10"/><rect x="233.96" y="137.4" width="10" height="10"/><rect x="261.16" y="70.2" width="10" height="10"/><rect x="321" y="56.2" width="10" height="10"/></g>
+    <text x="148" y="59" fill="#ffca79">Record 2</text><text x="104" y="130" fill="#89e8ff">Record 5</text>
+  </g>
+</svg>
