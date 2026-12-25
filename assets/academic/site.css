@@ -190,7 +190,7 @@ summary::-webkit-details-marker { display: none; }
 .study img { transition: transform .9s cubic-bezier(.22,.61,.36,1); }
 .study summary::after, .dialog-cover::after { content: ""; z-index: -1; background: linear-gradient(transparent 32%, #01071036 52%, #010915f5 100%); }
 .study-name { font: 400 clamp(24px,2.1vw,34px)/1.1 var(--display); letter-spacing: -.04em; text-shadow: 0 1px 9px #050c15; }
-.open { display: grid; place-items: center; flex: none; width: 31px; height: 31px; border-radius: 50%; border: 1px solid #fff6; margin-left: 8px; font: 18px/1 Arial,sans-serif; transition: .25s; }
+.study .open { display: grid; place-items: center; flex: none; width: 31px; height: 31px; border-radius: 50%; border: 1px solid #fff6; margin-left: 8px; font: 18px/1 Arial,sans-serif; transition: .25s; }
 .study summary:hover .open, .study summary:focus-visible .open { background: var(--gold); color: #061121; border-color: transparent; transform: translateY(-2px); }
 .study summary:hover img, .study summary:focus-visible img { transform: scale(1.065); }
 dialog {
@@ -318,7 +318,8 @@ footer h2 { color: var(--white); font-size: clamp(48px,5vw,78px); }
   .portrait { width: 39px; height: 39px; }
   .round { width: 38px; height: 38px; }
   .bar .menu-button { display: grid; border: none; }
-  nav { width: 100%; order: 3; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+  nav { width: 100%; order: 3; gap: 4px 12px; flex-wrap: wrap; justify-content: space-between; }
+  nav a { display: flex; align-items: center; min-height: 44px; }
   .js nav:not(.open) { display: none; }
   .introduction { padding-top: clamp(260px,54vw,355px); padding-bottom: 38px; }
   .hero { min-height: 0; }
@@ -373,11 +374,12 @@ footer h2 { color: var(--white); font-size: clamp(48px,5vw,78px); }
   .education dt { color: var(--link); }
 }
 @media (max-width: 400px) {
+  h1 { font-size: min(68px, 19vw); }
   .contacts { gap: 12px; }
   .contacts a { font-size: 13px; }
   .contacts .email { padding-inline: 12px; }
   .filters button { padding-inline: 7px; }
-  nav { font-size: 13px; gap: 8px; }
+  nav { font-size: 13px; gap: 4px 6px; }
   .study-name { font-size: 25px; }
   .paper-actions { float: none; }
 }
