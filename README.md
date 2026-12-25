@@ -2,7 +2,7 @@
 
 # Gerui Xu · 徐格瑞
 
-I’m a PhD student at the University of Michigan–Dearborn, working with [Professor Shan Bao](https://umdearborn.edu/people-um-dearborn/shan-bao) in the [HEIT Lab](https://sites.google.com/umich.edu/heit-lab/people). I build **multi-agent systems** with **large language models** and study how people can check the evidence behind an AI agent’s decisions.
+I’m a PhD student at the University of Michigan, working with [Professor Shan Bao](https://umdearborn.edu/people-um-dearborn/shan-bao) in the [HEIT Lab](https://sites.google.com/umich.edu/heit-lab/people). I build **multi-agent systems** with **large language models** and study how people can check the evidence behind an AI agent’s decisions.
 
 [Academic website](https://geruixu.github.io/) · [Publications](https://geruixu.github.io/#selected-publications) · [ORCID](https://orcid.org/0000-0002-1569-7889) · [Email](mailto:geruixu@umich.edu)
 

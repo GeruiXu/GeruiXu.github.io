@@ -2,7 +2,7 @@
 layout: academic
 profile: true
 title: Gerui Xu | Large Language Models and Multi-Agent Systems
-description: Gerui Xu is a PhD student at the University of Michigan–Dearborn studying large language models, multi-agent systems, multimodal reasoning, and human–AI collaboration.
+description: Gerui Xu is a PhD student at the University of Michigan studying large language models, multi-agent systems, multimodal reasoning, and human–AI collaboration.
 ---
 <div class="home">
   <section id="profile" class="hero" aria-labelledby="name">
@@ -18,7 +18,7 @@ description: Gerui Xu is a PhD student at the University of Michigan–Dearborn 
       </figure>
       <div class="intro-name">
         <h1 id="name">Gerui Xu <span lang="zh-Hans">徐格瑞</span></h1>
-        <p class="affiliation"><span>PhD student</span><a href="https://umdearborn.edu/">University of Michigan–Dearborn</a></p>
+        <p class="affiliation"><span>PhD student</span><a href="https://umdearborn.edu/">University of Michigan</a></p>
       </div>
       <div class="intro-text">
         <p class="lead">I build <strong>multi-agent systems</strong> with <strong>large language models</strong>. I study how people can trace an AI system’s conclusions back to the text, images, and sensor data it used.</p>
@@ -233,7 +233,7 @@ description: Gerui Xu is a PhD student at the University of Michigan–Dearborn 
       <li>
         <span class="period">Current</span>
         <div>
-          <h3>University of Michigan–Dearborn</h3>
+          <h3>University of Michigan</h3>
           <p class="position">PhD student in Industrial and Systems Engineering · <a href="https://sites.google.com/umich.edu/heit-lab/people">HEIT Lab ↗</a></p>
           <p>I study how teams of AI agents reason with incomplete evidence and when human reviewers reach different conclusions. I’ve completed my doctoral coursework and am in the process of advancing to candidacy.</p>
         </div>
