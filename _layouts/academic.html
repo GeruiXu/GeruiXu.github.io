@@ -87,6 +87,15 @@
       </div>
       <div class="colophon">
         <span>© {{ site.time | date: '%Y' }} Gerui Xu</span>
+        {% if page.profile %}
+        <a id="traffic" href="https://hits.sh/geruixu.github.io/" rel="noreferrer" target="_blank"
+           title="View daily, weekly and monthly homepage views on Hits">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V13m5 6V8m5 11v-9m5 9V4"/></svg>
+          <span>Homepage views ↗<small>Since <time datetime="2026-12-27">Dec 27, 2026</time></small></span>
+          <img hidden height="24" alt="Views today and in total" referrerpolicy="no-referrer" fetchpriority="low"
+               data-counter="https://hits.sh/geruixu.github.io.svg?view=today-total&amp;style=flat-square&amp;label=Today%20%2F%20Total&amp;color=f8d29d&amp;labelColor=102030">
+        </a>
+        {% endif %}
         <a href="https://github.com/GeruiXu/GeruiXu.github.io">Site source ↗</a>
         <a href="#top">Back to top ↑</a>
       </div>

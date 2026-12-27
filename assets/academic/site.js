@@ -227,6 +227,19 @@ function setupPublications() {
   papers.forEach(setupCitation);
 }
 
+function countHomepageView() {
+  const badge = document.querySelector('#traffic img');
+  if (!badge || badge.hasAttribute('src') || location.origin !== 'https://geruixu.github.io') return;
+
+  // The image request increments the shared counter. Only send it once, on first display.
+  if (document.visibilityState !== 'visible') {
+    document.addEventListener('visibilitychange', countHomepageView, { once: true });
+    return;
+  }
+  badge.addEventListener('load', () => { badge.hidden = false; }, { once: true });
+  badge.src = badge.dataset.counter;
+}
+
 function revealSections() {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const observer = new IntersectionObserver(entries => {
@@ -247,6 +260,7 @@ function revealSections() {
 setupNavigation();
 setupGallery();
 if (home) {
+  countHomepageView();
   setupStudies();
   setupPublications();
   revealSections();
